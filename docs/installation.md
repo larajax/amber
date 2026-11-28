@@ -27,10 +27,10 @@ also need a file model and its database table, described in [file attachments](/
 
 ### Bootstrap 6 {#bootstrap-6}
 
-The library targets Bootstrap `6.0.0-alpha.1`. Bootstrap 6 is still an alpha release, so its class
+The library targets Bootstrap `6.0.0-alpha.2`. Bootstrap 6 is still an alpha release, so its class
 names and tokens may change before the stable version, and a few things follow from it:
 
-- **Modern browsers only.** Bootstrap 6 needs Chrome or Edge 130, Firefox 132 or Safari 18 and newer,
+- **Modern browsers only.** Bootstrap 6 needs Chrome or Edge 138, Firefox 147 or Safari 26 and newer,
   with no fallbacks below that.
 - **ES modules only.** Bootstrap's JavaScript loads with `<script type="module">` or an `import` in your
   bundle. There is no `window.bootstrap` global, and the library does not need one.
@@ -88,11 +88,11 @@ Add the stylesheets and scripts to your Blade layout:
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>My App</title>
 
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="{{ asset('vendor/larajax/ui/ui.css') }}" rel="stylesheet">
 
         <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
-        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="{{ asset('vendor/larajax/framework-bundle.js') }}"></script>
         <script type="module" src="{{ asset('vendor/larajax/ui/ui.js') }}"></script>
 

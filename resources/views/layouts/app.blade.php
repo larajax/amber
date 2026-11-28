@@ -30,11 +30,11 @@
 
         {{-- No build step: assets load from a CDN and the published vendor/larajax files. --}}
         <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
         <link href="{{ asset('vendor/larajax/ui/ui.css') }}" rel="stylesheet">
         <link href="{{ asset('css/amber.css') }}" rel="stylesheet">
-        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="{{ asset('vendor/larajax/framework-bundle.js') }}"></script>
         <script type="module" src="{{ asset('vendor/larajax/ui/ui.js') }}"></script>
         <script src="{{ asset('js/amber.js') }}" defer></script>
