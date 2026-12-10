@@ -105,7 +105,7 @@ class FormWidgetsController extends ReferenceControllerBase
     public function recordFinder(): View
     {
         $this->makeExampleForms('form-widgets/record-finder', [
-            'default', 'scopes', 'popup', 'tree', 'without-relation', 'read-only', 'preview',
+            'default', 'multiple', 'scopes', 'popup', 'tree', 'without-relation', 'read-only', 'preview',
         ]);
 
         return view('reference.form-widgets.record-finder', $this->exampleVars());

@@ -76,11 +76,11 @@ class RecordFinderTest extends TestCase
 
         $html = $this->get(route('reference.form-widgets.record-finder'))->assertOk()->getContent();
 
-        foreach (['default', 'scopes', 'popup', 'tree', 'without-relation', 'read-only', 'preview'] as $example) {
+        foreach (['default', 'multiple', 'scopes', 'popup', 'tree', 'without-relation', 'read-only', 'preview'] as $example) {
             $this->assertStringContainsString("resources/ui/reference/form-widgets/record-finder/{$example}.yaml", $html);
         }
 
-        $this->assertSame(6, substr_count($html, 'data-control="recordfinder"'));
+        $this->assertSame(7, substr_count($html, 'data-control="recordfinder"'));
         $this->assertStringContainsString('There is no record selected.', $html);
         $this->assertStringContainsString('data-request="onSaveExamples"', $html);
     }
@@ -129,6 +129,146 @@ class RecordFinderTest extends TestCase
         $this->assertMatchesRegularExpression('/<label class="form-control form-adorn is-searchable recordfinder-search">\s*<span class="form-adorn-icon" aria-hidden="true">\s*<i class="ph ph-magnifying-glass" aria-hidden="true"><\/i>\s*<\/span>\s*<input[^>]*name="exampleDefaultReviewerSearch\[term\]"[^>]*class="form-ghost"/', $html);
         $this->assertStringContainsString("jax.fetchControl(document.getElementById(&#039;RecordFinder-exampleDefaultReviewer-reviewer&#039;), &#039;recordfinder&#039;).updateRecord(this, &#039;".$vera->id."&#039;)", $html);
         $this->assertSame(5, substr_count($html, 'updateRecord(this'));
+    }
+
+    public function test_multiple_records_list_each_record_with_its_own_input_and_remove_button(): void
+    {
+        $editors = UserGroup::factory()->create(['name' => 'Editors', 'code' => 'editors']);
+        $support = UserGroup::factory()->create(['name' => 'Support', 'code' => 'support']);
+        $sample = Sample::factory()->create();
+        $sample->groups()->attach([$editors->id, $support->id]);
+
+        $html = $this->section($this->get(route('reference.form-widgets.record-finder'))->getContent(), 'multiple');
+
+        $this->assertStringContainsString('class="field-recordfinder is-list', $html);
+        $this->assertMatchesRegularExpression('/<h4 class="recordname">\s*Editors\s*<\/h4>/', $html);
+        $this->assertMatchesRegularExpression('/<p class="description">\s*support\s*<\/p>/', $html);
+        $this->assertMatchesRegularExpression('/name="groups"\s+id="[^"]+"\s+value=""/', $html);
+        $this->assertMatchesRegularExpression('/name="groups\[\]"\s+value="'.$editors->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/name="groups\[\]"\s+value="'.$support->id.'"/', $html);
+        $this->assertSame(2, substr_count($html, 'exampleMultipleGroups::onRemoveRecord'));
+        $this->assertStringContainsString('exampleMultipleGroups::onClearRecord', $html);
+        $this->assertMatchesRegularExpression('/toolbar-find-button.*?Add\s*<\/button>/s', $html);
+    }
+
+    public function test_a_full_multiple_field_has_no_add_button(): void
+    {
+        $sample = Sample::factory()->create();
+        $sample->groups()->attach(UserGroup::factory()->count(3)->create()->pluck('id'));
+
+        $html = $this->section($this->get(route('reference.form-widgets.record-finder'))->getContent(), 'multiple');
+
+        $this->assertStringNotContainsString('onFindRecord', $html);
+        $this->assertSame(3, substr_count($html, 'onRemoveRecord'));
+    }
+
+    public function test_the_multiple_popup_ticks_rows_and_adds_them_together(): void
+    {
+        Sample::factory()->create();
+        UserGroup::factory()->create(['name' => 'Editors']);
+
+        $response = $this->ajax('exampleMultipleGroups::onFindRecord', ['recordfinder_flag' => 1]);
+
+        $response->assertOk();
+        $html = $response->json('result');
+        $this->assertStringContainsString('name="checked[]"', $html);
+        $this->assertStringContainsString('toggleChecked(this)', $html);
+        $this->assertStringNotContainsString('updateRecord(this', $html);
+        $this->assertStringContainsString('addCheckedRecords(this)', $html);
+        $this->assertStringContainsString('Add Selected', $html);
+    }
+
+    public function test_adding_checked_records_appends_them_once_in_order(): void
+    {
+        Sample::factory()->create();
+        $editors = UserGroup::factory()->create(['name' => 'Editors']);
+        $support = UserGroup::factory()->create(['name' => 'Support']);
+
+        $response = $this->ajax('exampleMultipleGroups::onAddRecords', [
+            'groups' => [(string) $support->id],
+            'recordfinder_checked' => [(string) $editors->id, (string) $support->id],
+        ]);
+
+        $response->assertOk();
+        $this->assertMatchesRegularExpression(
+            '/name="groups\[\]"\s+value="'.$support->id.'".*name="groups\[\]"\s+value="'.$editors->id.'"/s',
+            $this->opsHtml($response)
+        );
+        $this->assertSame(2, substr_count($this->opsHtml($response), 'name="groups[]"'));
+    }
+
+    public function test_adding_more_than_max_items_is_refused(): void
+    {
+        Sample::factory()->create();
+        $groups = UserGroup::factory()->count(4)->create()->pluck('id')->map(fn ($id) => (string) $id);
+
+        $response = $this->ajax('exampleMultipleGroups::onAddRecords', [
+            'groups' => [$groups[0]],
+            'recordfinder_checked' => [$groups[1], $groups[2], $groups[3]],
+        ]);
+
+        $response->assertStatus(400);
+        $this->assertStringContainsString('You can select up to 3 records.', $response->getContent());
+    }
+
+    public function test_removing_a_record_keeps_the_others(): void
+    {
+        Sample::factory()->create();
+        [$editors, $support, $sales] = UserGroup::factory()->count(3)->create()->all();
+
+        $response = $this->ajax('exampleMultipleGroups::onRemoveRecord', [
+            'groups' => [(string) $editors->id, (string) $support->id, (string) $sales->id],
+            'recordfinder_key' => (string) $support->id,
+        ]);
+
+        $response->assertOk();
+        $html = $this->opsHtml($response);
+        $this->assertMatchesRegularExpression('/name="groups\[\]"\s+value="'.$editors->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/name="groups\[\]"\s+value="'.$sales->id.'"/', $html);
+        $this->assertDoesNotMatchRegularExpression('/name="groups\[\]"\s+value="'.$support->id.'"/', $html);
+    }
+
+    public function test_the_mode_follows_the_relation_or_the_column(): void
+    {
+        $sample = Sample::factory()->create();
+
+        $this->assertTrue($this->makeFinderForm($sample, [], ['fields' => ['groups' => ['type' => 'recordfinder']]])->getFormWidget('groups')->isMultiple());
+        $this->assertFalse($this->makeFinderForm($sample, [], ['fields' => ['groups' => ['type' => 'recordfinder', 'maxItems' => 1]]])->getFormWidget('groups')->isMultiple());
+        $this->assertFalse($this->makeFinderForm($sample, ['maxItems' => 5])->getFormWidget('reviewer')->isMultiple());
+
+        $plain = ['type' => 'recordfinder', 'useRelation' => false, 'modelClass' => UserGroup::class, 'keyFrom' => 'code'];
+        $this->assertTrue($this->makeFinderForm($sample, [], ['fields' => ['tags' => $plain]])->getFormWidget('tags')->isMultiple());
+        $this->assertFalse($this->makeFinderForm($sample, [], ['fields' => ['group_code' => $plain]])->getFormWidget('group_code')->isMultiple());
+    }
+
+    public function test_multiple_keys_save_as_a_list_without_blanks_or_repeats(): void
+    {
+        $widget = $this->makeFinderForm(Sample::factory()->create(), [], ['fields' => ['groups' => ['type' => 'recordfinder']]])->getFormWidget('groups');
+
+        $this->assertSame(['3', '1'], $widget->getSaveValue(['', '3', '1', '3']));
+        $this->assertNull($widget->getSaveValue(''));
+    }
+
+    public function test_without_a_relation_checked_rows_are_kept_by_their_key_column(): void
+    {
+        $editors = UserGroup::factory()->create(['code' => 'editors']);
+        $support = UserGroup::factory()->create(['code' => 'support']);
+
+        $this->app->instance('request', Request::create('/reference', 'POST', [
+            'recordfinder_checked' => [(string) $support->id, (string) $editors->id],
+        ]));
+        Facade::clearResolvedInstance('request');
+
+        $widget = $this->makeFinderForm(Sample::factory()->create(), [], ['fields' => ['tags' => [
+            'type' => 'recordfinder',
+            'useRelation' => false,
+            'modelClass' => UserGroup::class,
+            'keyFrom' => 'code',
+        ]]])->getFormWidget('tags');
+
+        $widget->onAddRecords();
+
+        $this->assertSame(['support', 'editors'], $widget->getKeyValue());
     }
 
     public function test_the_owner_finder_lists_only_verified_users(): void
@@ -325,6 +465,29 @@ class RecordFinderTest extends TestCase
         $this->assertSame($group->id, $sample->primary_group_id);
         $this->assertSame($category->id, $sample->primary_category_id);
         $this->assertSame('editors', $sample->group_code);
+    }
+
+    public function test_saving_the_page_syncs_the_picked_records(): void
+    {
+        [$editors, $support, $sales] = UserGroup::factory()->count(3)->create()->all();
+        $sample = Sample::factory()->create();
+        $sample->groups()->attach($sales->id);
+
+        $this->ajax('onSaveExamples', [
+            'groups' => [(string) $support->id, (string) $editors->id],
+        ])->assertOk();
+
+        $this->assertEqualsCanonicalizing([$editors->id, $support->id], $sample->groups()->pluck('user_groups.id')->all());
+    }
+
+    public function test_saving_an_emptied_multiple_finder_detaches_every_record(): void
+    {
+        $sample = Sample::factory()->create();
+        $sample->groups()->attach(UserGroup::factory()->count(2)->create()->pluck('id'));
+
+        $this->ajax('onSaveExamples', ['groups' => ''])->assertOk();
+
+        $this->assertSame(0, $sample->groups()->count());
     }
 
     public function test_saving_an_emptied_finder_clears_the_relation(): void

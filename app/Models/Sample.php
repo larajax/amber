@@ -114,7 +114,7 @@ class Sample extends Model
 
     // #region docs-belongs-to-many
     /**
-     * groups are the groups picked by the checkbox list and the tag list.
+     * groups are the groups picked by the checkbox list, the tag list and the record finder.
      */
     public function groups(): BelongsToMany
     {

@@ -1,11 +1,12 @@
 ---
-subtitle: Pick one record from a searchable list in a popup.
+subtitle: Pick records from a searchable list in a popup.
 demo: /reference/form-widgets/record-finder
 ---
 # Record Finder
 
 The `recordfinder` field shows the picked record by its name and description, and opens a searchable,
-paginated list in a popup to pick another. It suits relations with too many records for a dropdown.
+paginated list in a popup to pick another. It suits relations with too many records for a dropdown or
+a checkbox list, and picks one record or many.
 
 ## Picking a record {#default}
 
@@ -23,6 +24,22 @@ picked record. `title` heads the popup, and `recordsPerPage` sets how many rows 
 
 The posted key needs mapping onto the relation when you save, as the
 [relation field](/form-widgets/relation#saving) shows.
+
+## Multiple records {#multiple}
+
+When the relation holds many records, such as a `belongsToMany`, the field lists each picked record
+with its own remove button. The popup list has a checkbox on each row, clicking a row ticks it, and
+Add Selected adds the ticked records to the field. Records already in the field are not added twice.
+The field posts an array of keys, and saving the record syncs the relation.
+
+<<< @/../resources/ui/reference/form-widgets/record-finder/multiple.yaml
+
+<<< @/../app/Models/Sample.php#docs-belongs-to-many{php}
+
+`maxItems` limits how many records the field holds. The Add button goes away once the field is full,
+and adding more than the limit shows an error instead. The field finds out from the relation whether it
+holds one record or many, so `maxItems: 1` keeps a `belongsToMany` to a single record. Without a
+relation, a column with an array cast holds many keys.
 
 ## Scopes {#scopes}
 
@@ -99,6 +116,7 @@ Option | Description
 **nameFrom** | the column shown as the picked record's name. Default: `name`.
 **descriptionFrom** | the column shown beside the name. Default: none.
 **keyFrom** | the column whose value the field saves. Default: the relation's key, or `id` without a relation.
+**maxItems** | how many records the field holds, where `0` is no limit. Default: `1` for a singular relation or a plain column, no limit for a relation to many records or a column with an array cast.
 **recordsPerPage** | the rows on each page of the popup list. Default: `10`.
 **scope** | a model scope on the related model, or a static `Class::method`, that narrows the list. Also accepted as `modelScope`.
 **conditions** | a raw SQL where clause that narrows the list, used in place of `scope`.

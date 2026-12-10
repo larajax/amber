@@ -3,13 +3,18 @@
 @section('content')
 
 @include('reference._header', [
-    'intro' => 'The <code>recordfinder</code> field picks one record from a searchable list in a popup.',
+    'intro' => 'The <code>recordfinder</code> field picks records from a searchable list in a popup.',
 ])
 
 <form data-request="onSaveExamples" data-request-flash>
     <section class="ui-section" id="default">
         @include('reference._heading', ['id' => 'default', 'title' => 'Picking a record', 'caption' => '<code>list</code>, <code>nameFrom</code>, <code>descriptionFrom</code>, <code>title</code> and <code>recordsPerPage</code>.'])
         @include('reference._form_example', ['name' => 'default'])
+    </section>
+
+    <section class="ui-section" id="multiple">
+        @include('reference._heading', ['id' => 'multiple', 'title' => 'Multiple records', 'caption' => 'A <code>belongsToMany</code> relation, with <code>maxItems</code>.'])
+        @include('reference._form_example', ['name' => 'multiple'])
     </section>
 
     <section class="ui-section" id="scopes">

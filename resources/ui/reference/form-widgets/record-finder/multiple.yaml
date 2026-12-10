@@ -1,0 +1,16 @@
+fields:
+    groups:
+        label: Groups
+        type: recordfinder
+        title: Pick groups
+        list:
+            columns:
+                name:
+                    label: Name
+                    searchable: true
+                code:
+                    label: Code
+        nameFrom: name
+        descriptionFrom: code
+        maxItems: 3
+        comment: Tick up to three groups in the popup and add them together. Each group has its own remove button.
