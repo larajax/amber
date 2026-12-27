@@ -91,7 +91,7 @@ class RichEditorTest extends TestCase
             'specifications' => '<h3>Light</h3>',
             'story' => '<p><img src="/storage/uploads/richeditor/a.png"></p>',
             'signature' => '<p>Mia<br>Lumen Works</p>',
-            'article' => '<p class="oc-text-gray">Muted</p>',
+            'article' => '<p class="rich-text-gray">Muted</p>',
             'teaser' => '<p>Short</p>',
             'disclaimer' => '<p>Unchanged</p>',
         ])->assertOk();
@@ -102,7 +102,7 @@ class RichEditorTest extends TestCase
         $this->assertSame('<h3>Light</h3>', $sample->specifications);
         $this->assertSame('<p><img src="/storage/uploads/richeditor/a.png"></p>', $sample->story);
         $this->assertSame('<p>Mia<br>Lumen Works</p>', $sample->signature);
-        $this->assertSame('<p class="oc-text-gray">Muted</p>', $sample->article);
+        $this->assertSame('<p class="rich-text-gray">Muted</p>', $sample->article);
         $this->assertSame('<p>Short</p>', $sample->teaser);
         $this->assertSame('<p>Unchanged</p>', $sample->disclaimer);
         $this->assertSame('<p>Kept</p>', $sample->press_release);

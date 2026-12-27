@@ -397,7 +397,7 @@ class SampleSeeder extends Seeder
             'specifications' => '<h3>Light</h3><p>2700K to 6500K, dimmable to 5%.</p><h3>Build</h3><p>A brushed brass arm on a weighted steel base.</p>',
             'story' => '<p>Aurora began as a sketch on a late train home, drawn under a reading light that would not stay put.</p>',
             'signature' => '<p>Mia Lumen<br>Lumen Works<br><a href="mailto:mia@example.com">mia@example.com</a></p>',
-            'article' => '<h2>Designed for reading</h2><p class="oc-text-gray">Notes from the design team.</p><p>Warm light falls evenly across the page, with no glare on glossy paper.</p>',
+            'article' => '<h2>Designed for reading</h2><p class="rich-text-gray">Notes from the design team.</p><p>Warm light falls evenly across the page, with no glare on glossy paper.</p>',
             'teaser' => '<p>The desk lamp that bends to your work.</p>',
             'disclaimer' => '<p>Specifications may change without notice. <strong>Colours</strong> vary slightly between batches.</p>',
             'press_release' => '<h2>Aurora launches worldwide</h2><p>Lumen Works today released <strong>Aurora</strong>, a desk lamp that bends to any angle.</p>',

@@ -140,6 +140,10 @@ for the image alignment and the built-in style classes, and wrap the content in 
 `rich-editor-content` class to apply the default typography as well. Clean the HTML first when its
 authors are not trusted.
 
+The stylesheet also styles content saved with the older `oc-` classes, and Froala's `fr-` ones. The
+editor changes the older image alignment and file link classes to the current ones when it opens the
+content.
+
 ## Options
 
 Option | Description
@@ -173,15 +177,15 @@ Group | Buttons
 Option | Description
 ------------- | -------------
 **paragraphFormat** | the paragraph formats, as keys (`N`, `H1` to `H6`, `PRE`) mapped to labels. Default: Normal, Heading 1 to 4 and Code.
-**paragraphStyles** | paragraph classes mapped to labels. Default: `oc-text-gray`, `oc-text-bordered`, `oc-text-spaced`, `oc-text-uppercase`.
-**inlineStyles** | text classes mapped to labels. Default: `oc-class-code`, `oc-class-highlighted`, `oc-class-transparency`.
-**linkStyles** | link classes mapped to labels. Default: `oc-link-green`, `oc-link-strong`.
-**imageStyles** | image classes mapped to labels. Default: `oc-img-rounded`, `oc-img-bordered`.
-**tableStyles** | table classes mapped to labels. Default: `oc-dashed-borders`, `oc-alternate-rows`.
-**tableCellStyles** | table cell classes mapped to labels. Default: `oc-cell-highlighted`, `oc-cell-thick-border`.
+**paragraphStyles** | paragraph classes mapped to labels. Default: `rich-text-gray`, `rich-text-bordered`, `rich-text-spaced`, `rich-text-uppercase`.
+**inlineStyles** | text classes mapped to labels. Default: `rich-class-code`, `rich-class-highlighted`, `rich-class-transparency`.
+**linkStyles** | link classes mapped to labels. Default: `rich-link-green`, `rich-link-strong`.
+**imageStyles** | image classes mapped to labels. Default: `rich-img-rounded`, `rich-img-bordered`.
+**tableStyles** | table classes mapped to labels. Default: `rich-dashed-borders`, `rich-alternate-rows`.
+**tableCellStyles** | table cell classes mapped to labels. Default: `rich-cell-highlighted`, `rich-cell-thick-border`.
 **imageDefaultAlign** | where new images go: `left`, `center` or `right`. Default: `center`.
 **imageResize** | lets images be resized by dragging their handles. Default: `true`.
-**imageAlignClasses** | the classes for each image alignment, keyed `left`, `center` and `right`.
+**imageAlignClasses** | the classes for each image alignment, keyed `left`, `center` and `right`. Default: `rich-img-inline rich-img-left`, `rich-img-block` and `rich-img-inline rich-img-right`.
 **fontFamily** | CSS font stacks mapped to labels for the `fontFamily` button. Default: six web safe fonts.
 **fontSize** | the sizes the `fontSize` button offers, in pixels. Default: `8` to `96`.
 **colors** | the hex colors the `color` button offers. Default: a palette of 27 colors.
