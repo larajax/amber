@@ -76,8 +76,8 @@ is shown. The full list is in [Editor options](#editor-option-list).
 
 ## Size {#size}
 
-`size` sets the starting height: `tiny`, `small`, `large` (the default), `huge` or `giant`. The editor
-still grows with its content.
+`size` sets the editor's height: `tiny`, `small`, `large` (the default), `huge` or `giant`. Longer
+content scrolls inside it. A field with `stretch` fills the height of its container instead.
 
 <<< @/../resources/ui/reference/form-widgets/rich-editor/size.yaml
 
@@ -157,7 +157,7 @@ Option | Description
 **uploadMaxSize** | the largest upload in megabytes. Default: `10`.
 **safeMode** | cleans the HTML shown in preview mode. Default: `true`.
 **readOnly** | shows the content without editing it, and still saves it. Default: `false`.
-**size** | the starting height: `tiny`, `small`, `large`, `huge` or `giant`. Default: `large`.
+**size** | the editor height: `tiny`, `small`, `large`, `huge` or `giant`. Default: `large`.
 
 The field also takes the common [field properties](/forms/fields#field-properties), such as
 `placeholder`, `disabled` and `stretch`.

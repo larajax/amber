@@ -31,8 +31,8 @@ switches back.
 
 ## Size {#size}
 
-`size` sets the starting height: `tiny`, `small`, `large` (the default), `huge` or `giant`. The editor
-still grows with its content.
+`size` sets the editor's height: `tiny`, `small`, `large` (the default), `huge` or `giant`. Longer text
+scrolls inside it. A field with `stretch` fills the height of its container instead.
 
 <<< @/../resources/ui/reference/form-widgets/markdown-editor/size.yaml
 
@@ -102,7 +102,7 @@ Option | Description
 **sideBySide** | opens the editor with the preview beside the text. Default: `false`.
 **mode** | `tab` keeps the preview behind its button, `split` opens it side by side. Default: `tab`.
 **safeMode** | cleans the preview HTML with DOMPurify. Default: `true`.
-**size** | the starting height: `tiny`, `small`, `large`, `huge` or `giant`. Default: `large`.
+**size** | the editor height: `tiny`, `small`, `large`, `huge` or `giant`. Default: `large`.
 **externalToolbar** | draws no toolbar, leaving it to the page, see [page hooks](#page-hooks). Default: `false`.
 
 The field also takes the common [field properties](/forms/fields#field-properties), such as

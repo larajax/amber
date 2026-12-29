@@ -3,4 +3,4 @@ fields:
         label: Teaser
         type: richeditor
         size: small
-        comment: A small editor that still grows with its content.
+        comment: A small editor, with longer content scrolling inside it.
